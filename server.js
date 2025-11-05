@@ -8,9 +8,34 @@ import chatbotRoutes from "./controllers/chatbotRoutes.js";
 dotenv.config();
 const app = express();
 
-// Middlewares
-app.use(cors());
+// ✅ Allowed origins
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "https://sandeshglobal.com",
+  "https://www.sandeshglobal.com",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        console.log("❌ Blocked by CORS:", origin);
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
+
 app.use(express.json());
+
+// ✅ Root route
+app.get("/", (req, res) => {
+  res.send("🚀 Sandesh Global Backend is Running Successfully!");
+});
 
 // Routes
 app.use("/api/contact", contactRoutes);
