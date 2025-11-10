@@ -20,3 +20,13 @@ export const submitContactForm = async (req, res) => {
     res.status(500).json({ success: false, message: "Server Error", error });
   }
 };
+
+
+export const getAllContacts = async (req, res) => {
+  try {
+    const contacts = await Contact.find().sort({ createdAt: -1 }); 
+    res.status(200).json({ success: true, data: contacts });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Server Error", error });
+  }
+};
