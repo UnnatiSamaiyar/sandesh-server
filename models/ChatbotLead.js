@@ -7,6 +7,11 @@ const ChatbotLeadSchema = new mongoose.Schema(
     phone: { type: String, required: true },
     topic: { type: String, required: true },
     detail: { type: String },
+    status: {
+      type: String,
+      enum: ["Pending", "Contacted"],
+      default: "Pending",
+    },
   },
   { timestamps: true }
 );

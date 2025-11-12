@@ -25,16 +25,17 @@ router.post("/save", async (req, res) => {
 // -----------------------------------------
 // GET: Fetch all chatbot leads
 // -----------------------------------------
+// GET: Fetch all chatbot leads
 router.get("/leads", async (req, res) => {
   try {
-    // Fetch all leads, newest first
     const leads = await ChatbotLead.find().sort({ createdAt: -1 });
-    res.status(200).json(leads);
+    res.status(200).json({ success: true, data: leads });
   } catch (err) {
     console.error("Error fetching chatbot leads:", err);
-    res.status(500).json({ message: "Server error" });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 });
+
 
 // -----------------------------------------
 // GET: Fetch a single lead by ID
@@ -49,5 +50,17 @@ router.get("/lead/:id", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+
+// ✅ UPDATE STATUS
+router.put("/status/:id", async (req, res) => {
+  try {
+    const { status } = req.body;
+    await ChatbotLead.findByIdAndUpdate(req.params.id, { status });
+    res.json({ success: true, message: "Status updated" });
+  } catch (err) {
+    res.status(500).json({ success: false, message: "Error updating status" });
+  }
+});
+
 
 module.exports = router;

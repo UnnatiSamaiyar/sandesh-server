@@ -30,3 +30,36 @@ export const getAllContacts = async (req, res) => {
     res.status(500).json({ success: false, message: "Server Error", error });
   }
 };
+
+export const updateStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    const updated = await Contact.findByIdAndUpdate(
+      id,
+      { status },
+      { new: true }
+    );
+
+    if (!updated) return res.status(404).json({ success: false, message: "Not Found" });
+
+    res.status(200).json({ success: true, message: "Status Updated", data: updated });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Server Error", error });
+  }
+};
+
+export const deleteContact = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const deleted = await Contact.findByIdAndDelete(id);
+
+    if (!deleted) return res.status(404).json({ success: false, message: "Not Found" });
+
+    res.status(200).json({ success: true, message: "Deleted Successfully" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Server Error", error });
+  }
+};

@@ -1,11 +1,11 @@
 import express from "express";
-import { submitContactForm } from "../controllers/contactController.js";
-import { getAllContacts } from "../controllers/contactController.js";
+import { submitContactForm, getAllContacts, updateStatus, deleteContact } from "../controllers/contactController.js";
 
 const router = express.Router();
 
-// POST route to store form data
 router.post("/submit", submitContactForm);
 router.get("/all", getAllContacts);
+router.patch("/status/:id", updateStatus);   // ✅ status update
+router.delete("/delete/:id", deleteContact); // ✅ delete
 
 export default router;

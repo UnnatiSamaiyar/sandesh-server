@@ -8,6 +8,11 @@ const contactSchema = new mongoose.Schema(
     companyName: { type: String },
     service: { type: String },
     message: { type: String, required: true },
+    status: {
+      type: String,
+      enum: ["Pending", "Contacted"],
+      default: "Pending",
+    },
   },
   { timestamps: true }
 );
